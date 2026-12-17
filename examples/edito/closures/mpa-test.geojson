@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "MPA_test",
+        "full_name": "Test MPA in international waters (central-eastern Pacific)",
+        "comment": "10N-150W; 10N-120W; 15S-120W; 15S-130W; 10S-130W; 10S-150W. Optional closure properties: from_year, to_year, months (e.g. [7,8,9])"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-150, 10], [-120, 10], [-120, -15], [-130, -15], [-130, -10], [-150, -10], [-150, 10]]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# This file is managed by Copier. Do not edit manually; `copier update` overwrites it.
+_commit: v0.3.0
+_src_path: gh:Ash12H/python-template
+author_name: Jules Lehodey
+description: 'SEAPODYM-Fish packaged as an EDITO process: S3 inputs, one simulation,
+    NetCDF outputs and a JSON report'
+license: Apache-2.0
+package_name: seapodym_twin_process
+project_name: seapodym-twin-process
+project_type: package
+python_version: '3.13'
+with_ci: true
+with_docs: false
+with_tests: true

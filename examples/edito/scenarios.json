@@ -1,0 +1,56 @@
+{
+  "configuration": "po-skj-2x30d",
+  "parfile": "parfiles/po-skj-2x30d/F.xml",
+  "zones": {
+    "WCPO1": {
+      "region": "WCPO",
+      "gear": "WCPO",
+      "identifier": 1,
+      "status_quo_tonnes_per_year": 1187528.1
+    },
+    "EPO2": {
+      "region": "EPO",
+      "gear": "EPO",
+      "identifier": 2,
+      "status_quo_tonnes_per_year": 236394.1
+    },
+    "IPV3": {
+      "region": "IPV",
+      "gear": "IPV",
+      "identifier": 3,
+      "status_quo_tonnes_per_year": 454077.6
+    }
+  },
+  "status_quo": "mean annual catch 2006-2010 of each super-fishery, as read by the model in the historical reference run",
+  "years": [
+    2011,
+    2099
+  ],
+  "biomass": "young + adult of the F0 projection of the same climate model",
+  "threshold_t_per_km2": 0.04,
+  "allocation": "seapodym-twin-ocean biomass_weighted: each year's catch split equally over its months, then over the zone's cells above the threshold in proportion to the biomass",
+  "scenarios": {
+    "sq": {
+      "factor": 1.0,
+      "closures": [],
+      "text": "status quo: mean 2006-2010 annual catch of each zone, every year"
+    },
+    "sq-x0.5": {
+      "factor": 0.5,
+      "closures": [],
+      "text": "half the status quo"
+    },
+    "sq-x1.5": {
+      "factor": 1.5,
+      "closures": [],
+      "text": "status quo + 50 %"
+    },
+    "sq-mpa": {
+      "factor": 1.0,
+      "closures": [
+        "mpa-test"
+      ],
+      "text": "status quo, test MPA closed (catch displaced)"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Build check (test image only): run SPC's habitat example in simulation mode and compare
+# its screen log with the reference sim.out shipped in the SEAPODYM repository.
+# Only the wall-clock lines (start, finish, total time) are ignored.
+set -euo pipefail
+
+src=/opt/seapodym/share/example-habitat
+work=$(mktemp -d /tmp/check-habitat.XXXXXX)
+cp -a "$src/." "$work/"
+cd "$work"
+
+seapodym_habitats -s habitat.xml > sim.log 2>&1 || { echo "FAIL: seapodym_habitats exited with $?"; cat sim.log; exit 1; }
+
+# The fork also prints the larval-predator night mode; its default (two twilight hours) is SPC master's
+# behaviour, which sim.out predates. Only that default line is ignored, so another mode would show up.
+strip_times() {
+  grep -v -E '^(starting time|finished time|total time):' "$1" \
+    | grep -v -x 'Surface predators of larvae at night: two twilight hours (1/12)' || true
+}
+if diff <(strip_times "$src/sim.out") <(strip_times sim.log) > diff.txt; then
+  echo "OK: habitat example matches sim.out ($(grep -c . sim.log) log lines compared, wall-clock lines ignored)"
+else
+  echo "FAIL: habitat example differs from sim.out"
+  cat diff.txt
+  exit 1
+fi

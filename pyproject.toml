@@ -1,0 +1,110 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "seapodym-twin-process"
+version = "0.1.0"
+description = "SEAPODYM-Fish packaged as an EDITO process: S3 inputs, one simulation, NetCDF outputs and a JSON report"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    { name = "Jules Lehodey" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "boto3>=1.44.14",
+    "dymfile",
+    "netcdf4>=1.7.5.1.post1",
+    "xarray>=2026.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ash12H/seapodym-twin-docker-image"
+Issues = "https://github.com/Ash12H/seapodym-twin-docker-image/issues"
+
+[project.scripts]
+seapodym-process = "seapodym_twin_process.run:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "pyright>=1.1.380",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pre-commit>=3.7",
+    "ipython",
+    "boto3-stubs[s3]>=1.44.13",
+    "moto[s3,server]>=5.2.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/seapodym_twin_process"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+extend-exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "B", "C4", "UP", "ARG", "SIM",
+    "PT", "PYI", "NPY", "PERF", "D", "S101", "PLC0415",
+]
+ignore = ["E501", "B008", "D203", "D212", "COM812", "ISC001"]
+fixable = ["ALL"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.isort]
+known-first-party = ["seapodym_twin_process"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["ARG", "S101", "D"]
+"**/__init__.py" = ["D104"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.pyright]
+include = ["src", "tests"]
+exclude = ["**/node_modules", "**/__pycache__", "**/.venv"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+reportMissingImports = "error"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-v", "--strict-markers", "--strict-config"]
+markers = [
+    "slow: mark a test as slow (deselect with -m 'not slow')",
+    "integration: integration test across modules",
+]
+
+[tool.coverage.run]
+source = ["src/seapodym_twin_process"]
+branch = true
+omit = ["*/tests/*", "*/test_*.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@abstractmethod",
+]
+
+[tool.uv.sources]
+dymfile = { git = "https://github.com/Ash12H/dymfile", rev = "bb2608a17adc6d1bbfd3c740fb2b9bc4c927b447" }

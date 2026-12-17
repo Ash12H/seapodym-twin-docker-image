@@ -1,0 +1,201 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "EPO",
+    "full_name": "Eastern Pacific Ocean"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.0,
+       50.0
+      ],
+      [
+       -70.0,
+       -30.0
+      ],
+      [
+       -150.0,
+       -30.0
+      ],
+      [
+       -150.0,
+       50.0
+      ],
+      [
+       -70.0,
+       50.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "WCPO",
+    "full_name": "Western and Central Pacific Ocean"
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        140.0,
+        -30.0
+       ],
+       [
+        140.0,
+        10.0
+       ],
+       [
+        130.0,
+        10.0
+       ],
+       [
+        130.0,
+        20.0
+       ],
+       [
+        100.0,
+        20.0
+       ],
+       [
+        100.0,
+        50.0
+       ],
+       [
+        180.0,
+        50.0
+       ],
+       [
+        180.0,
+        -30.0
+       ],
+       [
+        140.0,
+        -30.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -150.0,
+        50.0
+       ],
+       [
+        -150.0,
+        -30.0
+       ],
+       [
+        -180.0,
+        -30.0
+       ],
+       [
+        -180.0,
+        50.0
+       ],
+       [
+        -150.0,
+        50.0
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "IPV",
+    "full_name": "Indo-Pacific Warm Pool"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       130.0,
+       20.0
+      ],
+      [
+       130.0,
+       10.0
+      ],
+      [
+       140.0,
+       10.0
+      ],
+      [
+       140.0,
+       -10.0
+      ],
+      [
+       100.0,
+       -10.0
+      ],
+      [
+       100.0,
+       20.0
+      ],
+      [
+       130.0,
+       20.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "MPA_test",
+    "full_name": "Test MPA in international waters (central-eastern Pacific)",
+    "comment": "10N-150W; 10N-120W; 15S-120W; 15S-130W; 10S-130W; 10S-150W. Optional closure properties: from_year, to_year, months (e.g. [7,8,9])",
+    "closure": "mpa-test"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -120.0,
+       10.0
+      ],
+      [
+       -120.0,
+       -15.0
+      ],
+      [
+       -130.0,
+       -15.0
+      ],
+      [
+       -130.0,
+       -10.0
+      ],
+      [
+       -150.0,
+       -10.0
+      ],
+      [
+       -150.0,
+       10.0
+      ],
+      [
+       -120.0,
+       10.0
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

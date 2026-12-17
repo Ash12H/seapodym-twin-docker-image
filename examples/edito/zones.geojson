@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "EPO",
+        "full_name": "Eastern Pacific Ocean"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-150, 50],
+            [-70, 50],
+            [-70, -30],
+            [-150, -30],
+            [-150, 50]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "WCPO",
+        "full_name": "Western and Central Pacific Ocean"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-150, 50],
+            [100, 50],
+            [100, 20],
+            [130, 20],
+            [130, 10],
+            [140, 10],
+            [140, -30],
+            [-150, -30],
+            [-150, 50]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "IPV",
+        "full_name": "Indo-Pacific Warm Pool"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [100, 20],
+            [130, 20],
+            [130, 10],
+            [140, 10],
+            [140, -10],
+            [100, -10],
+            [100, 20]
+          ]
+        ]
+      }
+    }
+  ]
+}

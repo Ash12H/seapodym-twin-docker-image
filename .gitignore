@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Testing and coverage
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated experiment artifacts can be large. Ignore what you do not want to
+# commit, for example:
+#   experiments/**/outputs/
+#   experiments/**/figures/
+
+# OS
+.DS_Store
+
+# --- seapodym-twin-process ---
+# Never commit data, model outputs or credentials: inputs come from S3 at run time.
+*.dym
+*.nc
+*.zarr/
+*.tar
+*.tar.gz
+*.zip
+data/
+input/
+inputs/
+output/
+outputs/
+work/
+runs/
+
+# Environment and credentials
+.env
+.env.*
+*.env
+credentials*
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# SEAPODYM / ADMB scratch files written in the working directory
+newparfile.xml
+fmin.log
+cmpdiff.tmp
+gradfil1.tmp
+gradfil2.tmp
+varssave.tmp

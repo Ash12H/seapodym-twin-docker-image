@@ -1,0 +1,57 @@
+{
+  "description": "Runs of the EDITO example: one simulation = one climate model + one fishing scenario. Fill the templates of 'environment' to get the variables of a run.",
+  "image": "ghcr.io/ash12h/seapodym-twin-process:0.2.0",
+  "configuration": {
+    "id": "po-skj-2x30d",
+    "species": "skipjack tuna (Katsuwonus pelamis), code skj",
+    "region": "Pacific Ocean",
+    "grid": "2 degrees, 60 latitudes x 101 longitudes",
+    "time_step": "30 days, labelled the 15th of each month",
+    "period": ["2011-01", "2099-12"]
+  },
+  "resources": {
+    "cpu": 1,
+    "memory_gib": 2,
+    "disk_gib": 2,
+    "typical_duration_s": 120
+  },
+  "data_root": "s3://project-seapodym/seapodym-twin",
+  "environment": {
+    "PARFILE_S3_URI": "{data_root}/parfiles/po-skj-2x30d/{parfile}.xml",
+    "INPUT_S3_URI": "{data_root}/inputs/po-skj-2x30d/rcp85-{climate_model}",
+    "CATCH_S3_URI": "{data_root}/scenarios/po-skj-2x30d/rcp85-{climate_model}/{scenario}.txt",
+    "OUTPUT_S3_URI": "{output_root}/{run_id}"
+  },
+  "notes": [
+    "{parfile} and whether CATCH_S3_URI is set come from the scenario: 'parfile' and 'catch_file'.",
+    "{output_root} and {run_id} are chosen by the caller: use a new, empty prefix for each run.",
+    "The credentials (AWS_*) are added by EDITO."
+  ],
+  "climate_models": [
+    {"id": "gfdl", "label": "GFDL", "institution": "NOAA Geophysical Fluid Dynamics Laboratory", "experiment": "CMIP5 RCP8.5"},
+    {"id": "ipsl", "label": "IPSL", "institution": "Institut Pierre-Simon Laplace", "experiment": "CMIP5 RCP8.5"},
+    {"id": "miroc", "label": "MIROC", "institution": "University of Tokyo, NIES and JAMSTEC", "experiment": "CMIP5 RCP8.5"},
+    {"id": "mpi", "label": "MPI", "institution": "Max Planck Institute for Meteorology", "experiment": "CMIP5 RCP8.5"}
+  ],
+  "scenarios": [
+    {"id": "F0", "label": "No fishing", "text": "no catch at all", "parfile": "F0", "catch_file": false},
+    {"id": "sq", "label": "Status quo", "text": "status quo: mean 2006-2010 annual catch of each zone, every year", "parfile": "F", "catch_file": true},
+    {"id": "sq-x0.5", "label": "Half the status quo", "text": "half the status quo", "parfile": "F", "catch_file": true},
+    {"id": "sq-x1.5", "label": "Status quo + 50 %", "text": "status quo + 50 %", "parfile": "F", "catch_file": true},
+    {"id": "sq-mpa", "label": "Status quo, test MPA closed", "text": "status quo, test MPA closed (catch displaced)", "parfile": "F", "catch_file": true}
+  ],
+  "zones": [
+    {"fishery": "WCPO1", "zone": "WCPO", "name": "Western and Central Pacific Ocean", "status_quo_tonnes_per_year": 1187528.1},
+    {"fishery": "EPO2", "zone": "EPO", "name": "Eastern Pacific Ocean", "status_quo_tonnes_per_year": 236394.1},
+    {"fishery": "IPV3", "zone": "IPV", "name": "Indo-Pacific Warm Pool", "status_quo_tonnes_per_year": 454077.6}
+  ],
+  "maps_of_zones": "zones-map.geojson (zones and closures, split at 180 degrees for web maps)",
+  "outputs": {
+    "maps": [
+      {"file": "netcdf/skj_totbm.nc", "variable": "skj_totbm", "label": "Total biomass", "units": "t/km2", "fished_runs_only": false},
+      {"file": "netcdf/skj_Cpred.nc", "variable": "skj_Cpred", "label": "Catch taken", "units": "t per cell per month", "fished_runs_only": true}
+    ],
+    "time_series": {"file_fished": "model/SumDym.txt", "file_F0": "model/output_F0/SumDym.txt", "see": "docs/outputs.md at the root of the repository"},
+    "report": "report.json"
+  }
+}

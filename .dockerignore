@@ -1,0 +1,9 @@
+# The image is built from pinned upstream sources and this package; nothing else is sent.
+*
+!patches/
+!scripts/
+!src/
+!pyproject.toml
+!uv.lock
+!README.md
+**/__pycache__
