@@ -72,8 +72,10 @@ A slower processor takes proportionally longer.
 | fished (catch file of 58–72 MiB) | 105–114 s | 110–120 s | 656–808 MiB | 522 MiB + catch file | 366–367 MiB |
 
 SEAPODYM keeps every catch record in memory, so the peak of a fished run grows with the size of the catch file.
-1 CPU and 2 GiB of memory are enough for these runs. Inputs and outputs together take about 1 GiB of working
-disk.
+1 CPU and 2 GiB of memory are enough for these runs: the fished run with the highest peak (MPI, `sq`, 808 MiB)
+was run again through the image with a limit of 1 CPU and 2 GiB without swap. It ended with exit 0 in 123 s, and
+its 23 model and NetCDF files are byte-identical to the run with 8 GiB. Inputs and outputs together take about
+1 GiB of working disk.
 
 ## Notes on parfiles
 
